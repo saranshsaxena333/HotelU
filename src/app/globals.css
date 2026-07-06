@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0908;
+  --foreground: #f3ead9;
+
+  --color-ink-950: #050403;
+  --color-ink-900: #0a0908;
+  --color-ink-850: #100e0b;
+  --color-ink-800: #16130f;
+  --color-ink-700: #221d16;
+  --color-ink-600: #322a1f;
+  --color-ink-500: #4a3f2d;
+
+  --color-gold-100: #f7ecc9;
+  --color-gold-200: #f0dd9f;
+  --color-gold-300: #e6c873;
+  --color-gold-400: #d9b354;
+  --color-gold-500: #c9a24a;
+  --color-gold-600: #b8863a;
+  --color-gold-700: #96692e;
+
+  --color-cream: #f3ead9;
+  --color-cream-dim: #cfc3ab;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-ink-950: var(--color-ink-950);
+  --color-ink-900: var(--color-ink-900);
+  --color-ink-850: var(--color-ink-850);
+  --color-ink-800: var(--color-ink-800);
+  --color-ink-700: var(--color-ink-700);
+  --color-ink-600: var(--color-ink-600);
+  --color-ink-500: var(--color-ink-500);
+
+  --color-gold-100: var(--color-gold-100);
+  --color-gold-200: var(--color-gold-200);
+  --color-gold-300: var(--color-gold-300);
+  --color-gold-400: var(--color-gold-400);
+  --color-gold-500: var(--color-gold-500);
+  --color-gold-600: var(--color-gold-600);
+  --color-gold-700: var(--color-gold-700);
+
+  --color-cream: var(--color-cream);
+  --color-cream-dim: var(--color-cream-dim);
+
+  --font-display: var(--font-playfair);
+  --font-sans: var(--font-inter);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-gold-500);
+  color: var(--color-ink-950);
+}
+
+/* thin gold scrollbar for a premium feel */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink-900);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--color-gold-600), var(--color-gold-700));
+  border-radius: 999px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.text-gold-gradient {
+  background: linear-gradient(120deg, var(--color-gold-200), var(--color-gold-500) 45%, var(--color-gold-300));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold-500), transparent);
+}
+
+/* react-datepicker theming */
+.react-datepicker {
+  background: var(--color-ink-850) !important;
+  border: 1px solid var(--color-ink-600) !important;
+  font-family: var(--font-sans) !important;
+  color: var(--color-cream) !important;
+  border-radius: 0.75rem !important;
+  overflow: hidden;
+}
+.react-datepicker__header {
+  background: var(--color-ink-800) !important;
+  border-bottom: 1px solid var(--color-ink-600) !important;
+}
+.react-datepicker__current-month,
+.react-datepicker__day-name,
+.react-datepicker-time__header {
+  color: var(--color-gold-300) !important;
+}
+.react-datepicker__day {
+  color: var(--color-cream) !important;
+}
+.react-datepicker__day:hover {
+  background: var(--color-ink-700) !important;
+  border-radius: 0.5rem !important;
+}
+.react-datepicker__day--selected,
+.react-datepicker__day--in-range,
+.react-datepicker__day--in-selecting-range,
+.react-datepicker__day--keyboard-selected {
+  background: var(--color-gold-500) !important;
+  color: var(--color-ink-950) !important;
+  border-radius: 0.5rem !important;
+}
+.react-datepicker__day--disabled {
+  color: var(--color-ink-500) !important;
+}
+.react-datepicker__navigation-icon::before {
+  border-color: var(--color-gold-400) !important;
+}
+.react-datepicker__triangle {
+  display: none !important;
+}
+.react-datepicker-popper {
+  z-index: 50 !important;
+}
+.react-datepicker__input-container input {
+  width: 100%;
+}
